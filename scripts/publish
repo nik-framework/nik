@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MODE="${1:-test}"  # "test" for TestPyPI, "prod" for PyPI
+
+if [[ "${MODE}" == "test" ]]; then
+  PUBLISH_URL="https://test.pypi.org/legacy/"
+  echo "Publishing to TestPyPI (${PUBLISH_URL})"
+else
+  PUBLISH_URL="https://upload.pypi.org/legacy/"
+  echo "Publishing to PyPI (${PUBLISH_URL})"
+fi
+
+# Ensure we have fresh artifacts
+if [[ ! -d dist ]] || [[ -z $(ls -A dist 2>/dev/null) ]]; then
+  ./scripts/build
+fi
+
+# Use UV_PUBLISH_TOKEN or --token to authenticate, e.g.:
+#   UV_PUBLISH_TOKEN=*** ./scripts/publish prod
+# or pass explicitly:
+#   ./scripts/publish prod --token ***
+
+EXTRA_ARGS=("${@:2}")
+
+uv publish --publish-url "${PUBLISH_URL}"

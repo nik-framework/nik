@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Clean previous builds
+rm -rf dist
+
+# Build sdist and wheel using the project's configured backend (uv_build)
+uv build
+
+echo "\nArtifacts:"
+ls -la dist

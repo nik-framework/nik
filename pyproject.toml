@@ -6,9 +6,18 @@ readme = "README.md"
 authors = [{ name = "Ismail Asci", email = "ismail.asci@gmail.com" }]
 requires-python = ">=3.10"
 classifiers = [
-    "Private :: Do Not Upload",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Framework :: AsyncIO",
+    "Topic :: Internet :: WWW/HTTP",
+    "Intended Audience :: Developers",
 ]
 dependencies = []
+keywords = ["asgi", "web", "framework", "spa", "python"]
+license = { file = "LICENSE" }
 
 [project.urls]
 Homepage = "https://github.com/nik-framework/nik"
